@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-184926-2383-McKonePrimeOffsetLevels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ed0a0cdc2999a2ca81f616ba12f0ef92b5bf2762e534493aac3500fccbcb9300",
+      "source": {
+        "revision": "33839415c6a8c0312f5c23e5210e5107332debdc",
+        "path": "README.md",
+        "sha256": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af",
+        "authors": [
+          "Robert P. P. McKone"
+        ],
+        "locator": "Robert P. P. McKone, OEIS A393518, revision twenty nine, lines five through seven, definition and the assertion about one less than the order.",
+        "prior_credit": "Robert P. P. McKone added this assertion in the third revision of A393518."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge1$, let $a(n)$ count rooted trees on $n$ vertices up to isomorphism preserving the root. Count a tree only if all its nonempty levels at positive distances from the root have equal size. The size of level $i$ counts every vertex at distance $i$, including leaves.\n\nFor every $n\\ge1$ such that $n-1$ is prime, $a(n)=2$.",
+          "title": "Two shapes of rooted trees with equally large nonroot levels when the number of nonroot vertices is prime",
+          "value": "The assertion identifies an infinite family of orders with the same small count. It makes no claim about other orders."
+        },
+        "zh": {
+          "statement": "对 $n\\ge1$，用 $a(n)$ 表示满足下列条件的有根树数目。树有 $n$ 个顶点，按保持根的同构计数。顶点到根的距离为 $i$ 时，它属于第 $i$ 层。所有非空的正距离层都必须有相同的顶点数，叶子也要计入。\n\n对每个满足 $n-1$ 是素数的正整数 $n$，都有 $a(n)=2$。",
+          "title": "非根顶点数为素数时除根层外各层等大的两种有根树",
+          "value": "这条断言给出一族计数相同的顶点数，其他顶点数的情形仍单独考虑。"
+        }
+      }
+    }
+  }
 }
