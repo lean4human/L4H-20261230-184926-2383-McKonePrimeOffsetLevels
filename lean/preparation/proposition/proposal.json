@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n nodes",
+      "id": "order",
+      "lean_fragment": "SimpleGraph (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rooted trees",
+      "id": "tree",
+      "lean_fragment": "G.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unlabeled rooted trees",
+      "id": "root",
+      "lean_fragment": "∃ e : G ≃g x.1, e r = x.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at a given distance from the root",
+      "id": "level",
+      "lean_fragment": "G.dist r v = i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "excluding the root level",
+      "id": "positive",
+      "lean_fragment": "0 < i → 0 < j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "level sizes",
+      "id": "occupied",
+      "lean_fragment": "(mcKoneLevel G r i).Nonempty → (mcKoneLevel G r j).Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "level sizes are equal",
+      "id": "equal",
+      "lean_fragment": "(mcKoneLevel G r i).ncard = (mcKoneLevel G r j).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of unlabeled rooted trees",
+      "id": "classes",
+      "lean_fragment": "(mcKoneClasses n).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-1 is prime",
+      "id": "prime",
+      "lean_fragment": "Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 2",
+      "id": "count",
+      "lean_fragment": "mcKoneCount n = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-33839415c6a8c0312f5c23e5210e5107332debdc",
+  "reading": {
+    "en": {
+      "contribution": "The assertion identifies an infinite family of orders with the same small count. It makes no claim about other orders.",
+      "credit": "Robert P. P. McKone added this assertion in the third revision of A393518.",
+      "motivation": "Why does the count keep returning to two even when nearby orders admit many more trees?",
+      "statement": "For $n\\ge1$, let $a(n)$ count rooted trees on $n$ vertices up to isomorphism preserving the root. Count a tree only if all its nonempty levels at positive distances from the root have equal size. The size of level $i$ counts every vertex at distance $i$, including leaves.\n\nFor every $n\\ge1$ such that $n-1$ is prime, $a(n)=2$.",
+      "title": "Two shapes of rooted trees with equally large nonroot levels when the number of nonroot vertices is prime"
+    },
+    "zh": {
+      "contribution": "这条断言给出一族计数相同的顶点数，其他顶点数的情形仍单独考虑。",
+      "credit": "Robert P. P. McKone 在 A393518 第三版加入了这条断言。",
+      "motivation": "为什么有些相邻项已经很大，计数却一次次回到二？",
+      "statement": "对 $n\\ge1$，用 $a(n)$ 表示满足下列条件的有根树数目。树有 $n$ 个顶点，按保持根的同构计数。顶点到根的距离为 $i$ 时，它属于第 $i$ 层。所有非空的正距离层都必须有相同的顶点数，叶子也要计入。\n\n对每个满足 $n-1$ 是素数的正整数 $n$，都有 $a(n)=2$。",
+      "title": "非根顶点数为素数时除根层外各层等大的两种有根树"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-184926-2383-McKonePrimeOffsetLevels",
+  "review_scope": {
+    "boundary_cases": "The prime condition first applies at order three. There is no converse in the conclusion.",
+    "correspondence": {
+      "conclusion": "If the number of vertices other than the root is prime, the count is two.",
+      "correspondence": "A representative consists of a graph on a finite initial segment and a root. Its class is the entire set of pairs obtained by isomorphisms carrying its root to the new root. Equal classes count once. The ambient set is finite. Distance from the root selects each level and the size comparison ranges over all pairs of occupied positive levels. This includes leaves and ignores the root.",
+      "definitions": "Finite simple trees with a distinguished root, unordered children and vertex counts indexed by positive integers.",
+      "hypotheses": "Trees are finite simple undirected trees with no order on the children. Distance counts edges. Level zero consists of the root and is omitted from the comparison. With fewer than two occupied positive levels the condition holds automatically.",
+      "reviewer": "site-review-UXmD8sB8OqSuNKco4_2Yf8keWUwuclFN0oHCyDlluEE",
+      "scope": "The prime condition first applies at order three. There is no converse in the conclusion.",
+      "source_statement": "For $n\\ge1$, let $a(n)$ count rooted trees on $n$ vertices up to isomorphism preserving the root. Count a tree only if all its nonempty levels at positive distances from the root have equal size. The size of level $i$ counts every vertex at distance $i$, including leaves.\n\nFor every $n\\ge1$ such that $n-1$ is prime, $a(n)=2$."
+    },
+    "dependencies": "Simple graphs, distances, isomorphisms, set cardinality, lists and natural numbers including primality.",
+    "domains": "Finite simple trees with a distinguished root, unordered children and vertex counts indexed by positive integers.",
+    "nonvacuity": "For every positive order a path rooted at an endpoint satisfies the level test. Order three satisfies the prime condition.",
+    "preparer": "site-publication-33839415c6a8c0312f5c23e5210e5107332debdc",
+    "reviewer": "site-review-UXmD8sB8OqSuNKco4_2Yf8keWUwuclFN0oHCyDlluEE",
+    "source_sha256": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af",
+    "target_digest": "ed0a0cdc2999a2ca81f616ba12f0ef92b5bf2762e534493aac3500fccbcb9300"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert P. P. McKone"
+    ],
+    "locator": "Robert P. P. McKone, OEIS A393518, revision twenty nine, lines five through seven, definition and the assertion about one less than the order.",
+    "path": "README.md",
+    "prior_credit": "Robert P. P. McKone added this assertion in the third revision of A393518.",
+    "revision": "33839415c6a8c0312f5c23e5210e5107332debdc",
+    "sha256": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af"
+  },
+  "source_digest": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af",
+  "sources": {
+    "README.md": {
+      "sha256": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Set.Card\n\ndef mcKoneLevel {n : ℕ} (G : SimpleGraph (Fin n)) (r : Fin n) (i : ℕ) :\n    Set (Fin n) := {v | G.dist r v = i}\n\ndef mcKoneEqual {n : ℕ} (G : SimpleGraph (Fin n)) (r : Fin n) : Prop :=\n  ∀ i j : ℕ, 0 < i → 0 < j →\n    (mcKoneLevel G r i).Nonempty → (mcKoneLevel G r j).Nonempty →\n    (mcKoneLevel G r i).ncard = (mcKoneLevel G r j).ncard\n\ndef mcKoneClasses (n : ℕ) : Set (Set (SimpleGraph (Fin n) × Fin n)) :=\n  {s | ∃ (G : SimpleGraph (Fin n)) (r : Fin n), G.IsTree ∧ mcKoneEqual G r ∧\n    s = {x | ∃ e : G ≃g x.1, e r = x.2}}\n\nnoncomputable def mcKoneCount (n : ℕ) : ℕ := (mcKoneClasses n).ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → Nat.Prime (n - 1) → mcKoneCount n = 2\n",
+    "state": "preparing",
+    "target_digest": "ed0a0cdc2999a2ca81f616ba12f0ef92b5bf2762e534493aac3500fccbcb9300"
+  },
+  "target_id": "proposition"
+}
