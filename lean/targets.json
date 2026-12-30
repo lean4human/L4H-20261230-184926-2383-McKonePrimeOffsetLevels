@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ed0a0cdc2999a2ca81f616ba12f0ef92b5bf2762e534493aac3500fccbcb9300",
-      "source": {
-        "revision": "33839415c6a8c0312f5c23e5210e5107332debdc",
-        "path": "README.md",
-        "sha256": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af",
-        "authors": [
-          "Robert P. P. McKone"
-        ],
-        "locator": "Robert P. P. McKone, OEIS A393518, revision twenty nine, lines five through seven, definition and the assertion about one less than the order.",
-        "prior_credit": "Robert P. P. McKone added this assertion in the third revision of A393518."
-      },
       "reading": {
         "en": {
           "statement": "For $n\\ge1$, let $a(n)$ count rooted trees on $n$ vertices up to isomorphism preserving the root. Count a tree only if all its nonempty levels at positive distances from the root have equal size. The size of level $i$ counts every vertex at distance $i$, including leaves.\n\nFor every $n\\ge1$ such that $n-1$ is prime, $a(n)=2$.",
@@ -35,7 +23,43 @@
           "title": "非根顶点数为素数时除根层外各层等大的两种有根树",
           "value": "这条断言给出一族计数相同的顶点数，其他顶点数的情形仍单独考虑。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The prime condition first applies at order three. There is no converse in the conclusion.",
+        "correspondence": {
+          "conclusion": "If the number of vertices other than the root is prime, the count is two.",
+          "correspondence": "A representative consists of a graph on a finite initial segment and a root. Its class is the entire set of pairs obtained by isomorphisms carrying its root to the new root. Equal classes count once. The ambient set is finite. Distance from the root selects each level and the size comparison ranges over all pairs of occupied positive levels. This includes leaves and ignores the root.",
+          "definitions": "Finite simple trees with a distinguished root, unordered children and vertex counts indexed by positive integers.",
+          "hypotheses": "Trees are finite simple undirected trees with no order on the children. Distance counts edges. Level zero consists of the root and is omitted from the comparison. With fewer than two occupied positive levels the condition holds automatically.",
+          "reviewer": "site-review-UXmD8sB8OqSuNKco4_2Yf8keWUwuclFN0oHCyDlluEE",
+          "scope": "The prime condition first applies at order three. There is no converse in the conclusion.",
+          "source_statement": "For $n\\ge1$, let $a(n)$ count rooted trees on $n$ vertices up to isomorphism preserving the root. Count a tree only if all its nonempty levels at positive distances from the root have equal size. The size of level $i$ counts every vertex at distance $i$, including leaves.\n\nFor every $n\\ge1$ such that $n-1$ is prime, $a(n)=2$."
+        },
+        "dependencies": "Simple graphs, distances, isomorphisms, set cardinality, lists and natural numbers including primality.",
+        "domains": "Finite simple trees with a distinguished root, unordered children and vertex counts indexed by positive integers.",
+        "evidence": {
+          "audit_sha256": "b07d93f4cd42b46538d08c2dd65c3da0887674d8602dac760a20241e56990ee6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fac05376ed05aa405658218dfa76cc270d955d0c3478b86806e096924078dfd0"
+        },
+        "nonvacuity": "For every positive order a path rooted at an endpoint satisfies the level test. Order three satisfies the prime condition.",
+        "preparer": "site-publication-33839415c6a8c0312f5c23e5210e5107332debdc",
+        "reviewer": "site-review-UXmD8sB8OqSuNKco4_2Yf8keWUwuclFN0oHCyDlluEE",
+        "source_sha256": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af",
+        "target_digest": "ed0a0cdc2999a2ca81f616ba12f0ef92b5bf2762e534493aac3500fccbcb9300"
+      },
+      "source": {
+        "authors": [
+          "Robert P. P. McKone"
+        ],
+        "locator": "Robert P. P. McKone, OEIS A393518, revision twenty nine, lines five through seven, definition and the assertion about one less than the order.",
+        "path": "README.md",
+        "prior_credit": "Robert P. P. McKone added this assertion in the third revision of A393518.",
+        "revision": "33839415c6a8c0312f5c23e5210e5107332debdc",
+        "sha256": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af"
+      },
+      "state": "ready",
+      "target_digest": "ed0a0cdc2999a2ca81f616ba12f0ef92b5bf2762e534493aac3500fccbcb9300"
     }
   }
 }
