@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one there is a one-vertex graph and its unique root, so the singleton is in the domain.",
+      "clause": "order",
+      "conclusion": "The representative graph has exactly the requested order before imposing the tree and profile conditions.",
+      "definitions": "Fin n provides exactly n vertices for the representative simple graph at the chosen order.",
+      "dependencies": "This clause relies on the finite cardinality of Fin n and the positive indexing of the sequence.",
+      "hypotheses": "The final finite indices add one. The other two propositions use a positive lower bound on the first or only order.",
+      "nonvacuity": "Explicit valid representatives exist, for example the one-vertex rooted tree and the endpoint-rooted path on three vertices.",
+      "quantifiers": "The order variable is a natural number in each proposition and fixes the cardinality of the labeled vertex type.",
+      "scope_and_credit": "The words n nodes in McKone's name field specify the order. Labels are used solely to represent the finite classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton is connected and acyclic. A triangle violates acyclicity even if rooted at one of its vertices.",
+      "clause": "tree",
+      "conclusion": "Only connected acyclic graphs enter the class set. Choosing a root is a separate operation.",
+      "definitions": "SimpleGraph.IsTree expresses connectedness and acyclicity through the fields of the pinned declaration.",
+      "dependencies": "The library's simple graph type supplies symmetry and the absence of loops, and IsTree supplies the two extra conditions.",
+      "hypotheses": "The connectedness guard precedes the distance condition and excludes graphs with unreachable vertices.",
+      "nonvacuity": "A path on three vertices satisfies the tree guard and can meet the rooted level condition.",
+      "quantifiers": "Every representative simple graph on the n vertices is filtered by its own tree predicate.",
+      "scope_and_credit": "The tree condition is the rooted-tree domain in line five, with connectedness and acyclicity formalized by the cited library.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rooting a three-vertex path at its center or at an endpoint produces different root degrees and different classes.",
+      "clause": "root",
+      "conclusion": "The set s is one full equivalence class, so different labelings of the same rooted shape give the same s.",
+      "definitions": "The formula e r equals the root of the paired graph precisely specifies root-preserving graph isomorphism.",
+      "dependencies": "Reflexivity, symmetry and transitivity follow from identity, inverse and composition of rooted graph isomorphisms.",
+      "hypotheses": "Graph adjacency is preserved by the graph equivalence. The root equation imposes the additional rooted condition.",
+      "nonvacuity": "The identity equivalence witnesses membership of every chosen valid rooted representative in its class.",
+      "quantifiers": "A vertex r is chosen for each represented graph and is carried to the matched vertex by every witnessing equivalence.",
+      "scope_and_credit": "The unlabeled rooted wording in line five requires classes under rooted, rather than unrooted, isomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root is at distance zero. In the order-three chain the far endpoint is at distance two and is counted.",
+      "clause": "level",
+      "conclusion": "Membership in the level is exactly the distance equation used in McKone's definition.",
+      "definitions": "The equation G.dist r v equals i defines the entire level, with no leaf restriction.",
+      "dependencies": "SimpleGraph.dist uses the finite shortest walk length on the connected input graph.",
+      "hypotheses": "The surrounding tree predicate guarantees reachability from the root, so distances are actual finite walk lengths.",
+      "nonvacuity": "The two leaves of the center-rooted order-three star both occupy level one.",
+      "quantifiers": "The set at index i ranges over every vertex of the fixed finite graph, using its distance from the same root.",
+      "scope_and_credit": "Line six explicitly includes terminal and nonterminal vertices in the same level calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A three-vertex star rooted at the center passes with positive level size two even though the root level has size one.",
+      "clause": "positive",
+      "conclusion": "An occupied nonroot level can have size bigger than the root level without violating the predicate.",
+      "definitions": "Level zero has the root alone and is deliberately excluded from the comparison.",
+      "dependencies": "The excluded level is the distance-zero set given by the previous clause.",
+      "hypotheses": "The equality is required only after the zero level has been excluded from both indices.",
+      "nonvacuity": "An endpoint-rooted path has as many occupied positive levels as nonroot vertices, each of size one.",
+      "quantifiers": "The level condition quantifies over natural i and j and uses the two strict positivity guards.",
+      "scope_and_credit": "The phrase excluding the root level in line five directly licenses the two positive guards.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton has no occupied positive level. Its level condition holds vacuously, as required by the first value.",
+      "clause": "occupied",
+      "conclusion": "A finite tree cannot be rejected merely because no vertices occur beyond its deepest occupied level.",
+      "definitions": "Set.Nonempty distinguishes actual nonroot levels from the unoccupied suffix of distance indices.",
+      "dependencies": "Connected trees have no empty interior level on a path from the root to the deepest level.",
+      "hypotheses": "Both nonemptiness guards are in the hypotheses of the equality.",
+      "nonvacuity": "At order three the star has an occupied level one and an unoccupied level two, while still passing.",
+      "quantifiers": "The comparison is over the positive indices which each have a vertex at that distance.",
+      "scope_and_credit": "The name and comment count the actual levels of the tree, consistent with the listed single-level stars.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tree with two vertices at level one and just one at level two fails this exact equality.",
+      "clause": "equal",
+      "conclusion": "The equality forces the same common cardinality wherever a nonroot level exists.",
+      "definitions": "Natural cardinality of each finite vertex set is the number of vertices in the corresponding level.",
+      "dependencies": "All levels are subsets of Fin n, so Set.ncard gives their actual finite sizes.",
+      "hypotheses": "Those cardinalities are compared after applying the positivity and nonemptiness conditions to both levels.",
+      "nonvacuity": "The two nontrivial width-two examples at order five show that the equality can hold with width greater than one.",
+      "quantifiers": "Every pair of positive occupied levels of one rooted graph is checked by the universal quantifiers.",
+      "scope_and_credit": "The equality is the level-size condition in lines five and six and preserves counting leaves in each level.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-three path with its two root choices gives two classes, even though the underlying unrooted graph is the same.",
+      "clause": "classes",
+      "conclusion": "It counts each rooted isomorphism class exactly once regardless of how many labels or representatives it has.",
+      "definitions": "The outer set contains rooted isomorphism classes and Set.ncard counts the different resulting sets.",
+      "dependencies": "There are finitely many simple graphs on Fin n and finitely many roots. Isomorphisms preserve graph distances and therefore admissibility.",
+      "hypotheses": "The existence of a representative with IsTree and the full profile restriction qualifies its class for counting.",
+      "nonvacuity": "Every admissible class contains its own representative, so two distinct classes cannot collapse through empty membership.",
+      "quantifiers": "The count ranges over different class sets represented by rooted trees of the same fixed order.",
+      "scope_and_credit": "The phrase number of unlabeled rooted trees commits the count to these classes and no extra label factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three the nonroot count is two and both root choices of the path supply the expected classes.",
+      "clause": "prime",
+      "conclusion": "The premise forces the two factorizations of the common width times the number of occupied nonroot levels.",
+      "definitions": "Nat.Prime tests the number of nonroot vertices, not the order of the entire graph.",
+      "dependencies": "Connectedness accounts for every level up to the deepest vertex, giving the exact width times height product.",
+      "hypotheses": "The primality guard excludes zero and one automatically. It ensures at least two nonroot vertices.",
+      "nonvacuity": "The premise is met at orders three and four, and the source lists both valid classes at each.",
+      "quantifiers": "The order ranges over all natural numbers subject to positivity and the prime condition on n minus one.",
+      "scope_and_credit": "Line seven asserts the prime condition and does not claim it as a hypothesis of the counting definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With two nonroot vertices, the path and star have the same unrooted graph but different root degrees.",
+      "clause": "count",
+      "conclusion": "Only the endpoint-rooted path and center-rooted star remain, and their root degrees prove distinctness.",
+      "definitions": "The equality is on mcKoneCount n, which counts classes rather than different root-preserving labelings.",
+      "dependencies": "For width one each parent lies on the unique chain. For height one all nonroot vertices attach to the root.",
+      "hypotheses": "The product of the positive width and height is the prime n minus one.",
+      "nonvacuity": "Both classes exist at every qualifying order and so the equality is attained, not vacuous.",
+      "quantifiers": "For every order satisfying the two guards, the output is a fixed natural count of exactly two classes.",
+      "scope_and_credit": "The numerical consequence in line seven follows from the shape argument and agrees with the author program.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fac05376ed05aa405658218dfa76cc270d955d0c3478b86806e096924078dfd0",
+  "repository": "lean4human/L4H-20261230-184926-2383-McKonePrimeOffsetLevels",
+  "reviewer_operation": "site-review-UXmD8sB8OqSuNKco4_2Yf8keWUwuclFN0oHCyDlluEE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The order, rooted graph equivalence and uniform occupied positive level size are matched independently to lines five and six. Let h be the last occupied level and w their common cardinality after level zero. A path from the root to the deepest vertex meets every intervening level, so n minus one is w times h. For prime n minus one the only possibilities are width one or height one. Width one forces a chain rooted at an endpoint, and height one forces a star rooted at its center. Their root degrees differ whenever n minus one is prime. This proves the asserted count and also explains the corresponding branches in McKone's linked program https://oeis.org/A393518/a393518.py.txt.",
+  "source_digest": "563df8a50eb6604c72515680487db84b0ab8f06a3c1f74f32281c3c0382144af",
+  "target_id": "proposition"
+}
